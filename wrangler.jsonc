@@ -1,0 +1,19 @@
+// Cloudflare Worker config for the Marauder's Arcade high scores API.
+{
+  "name": "arcade-scores",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "api.maraudersarcade.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arcade-db",
+      "database_id": "6363526d-8e58-4f07-af0c-2cea69a67b9c",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}
