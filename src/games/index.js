@@ -6,7 +6,9 @@
 //   score(data) – returns { score, playedMs } from what the game sent, or throws
 // and add it here.
 import brickyBreak from './bricky-break.js';
+import tileBlast from './tile-blast.js';
 
 export default {
   'bricky-break': brickyBreak,
+  'tile-blast': tileBlast,
 };
