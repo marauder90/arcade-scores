@@ -121,6 +121,10 @@ function explode(grid) {
 export default {
   maxEntries: 100,
 
+  // A run lives on the player's device and can be paused for as long as they
+  // like (phone locked, tab closed, back tomorrow), so its ticket has to last.
+  ticketHours: 24 * 30,
+
   /**
    * Replay a game and return its score, or throw if it breaks the rules.
    * data.token: the game's ticket (it seeds the pieces)
