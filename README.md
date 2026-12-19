@@ -21,7 +21,7 @@ One small Cloudflare Worker with a D1 database that keeps the high-score lists f
 
 ## Adding a game
 
-1. Write `src/games/<game-id>.js` exporting `maxEntries`, `score(data)` and, if runs can last longer than 6 hours, `ticketHours`. `score` gets the JSON the game sent and returns `{ score, playedMs }`, or throws an `Error` explaining why the run isn't valid. See `bricky-break.js`, which replays the game's record of every hit instead of trusting a score, and `tile-blast.js`, which seeds the game's random pieces from its ticket and replays every move.
+1. Write `src/games/<game-id>.js` exporting `maxEntries`, `score(data)` and, if runs can last longer than 6 hours, `ticketHours`. `score` gets the JSON the game sent and returns `{ score, playedMs }`, or throws an `Error` explaining why the run isn't valid. See `bricky-break.js`, which replays the game's record of every hit instead of trusting a score, and `tile-blast.js`, which seeds the game's random pieces from its ticket and replays every move. `pixel-glide.js` does the same for a real-time game: the ticket seeds the course, and the game's fixed-step rules (a copy of its `js/sim.js`) replay every flap.
 2. Add it to `src/games/index.js`.
 3. In the game: `POST "START"` when a run begins, then post `{ token, name, ... }` when it ends, to `https://api.maraudersarcade.com/scores/<game-id>`.
 

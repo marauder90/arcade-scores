@@ -7,8 +7,10 @@
 // and add it here.
 import brickyBreak from './bricky-break.js';
 import tileBlast from './tile-blast.js';
+import pixelGlide from './pixel-glide.js';
 
 export default {
   'bricky-break': brickyBreak,
   'tile-blast': tileBlast,
+  'pixel-glide': pixelGlide,
 };
